@@ -98,7 +98,8 @@
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
   /* ───────── 메뉴판 ───────── */
-  .sheet-wrap{container-type:inline-size}
+  .sheet-wrap{position:relative;overflow:hidden;min-width:0}
+  .sheet-wrap > .sheet{width:860px;transform-origin:0 0}
   .sheet{
     position:relative;font-family:var(--f-body),'Gowun Dodum',sans-serif;color:var(--ink);
     background-color:var(--cream);
@@ -117,7 +118,7 @@
   .photo .ph-img{position:absolute;display:none;max-width:none}
   .photo.has .ph-img{display:block}
   .photo.has .ph-art{display:none}
-  .photo .ph-art{display:block;font-size:clamp(56px,9cqi,96px);line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+  .photo .ph-art{display:block;font-size:84px;line-height:1;font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
 
   /* 1. 스페셜 */
   .p-special{background:var(--main);color:var(--on);overflow:hidden}
@@ -151,7 +152,7 @@
   .hero{position:relative;width:100%;padding:0 10px 10px 0}
   .hero::before{content:"";position:absolute;inset:10px 0 0 10px;border-radius:12px;background:var(--line)}
   .hero .photo{aspect-ratio:16/10;border-radius:12px;border:4px solid var(--paper)}
-  .hero .photo .ph-art{font-size:clamp(60px,10cqi,110px)}
+  .hero .photo .ph-art{font-size:96px}
   .masthead{width:100%;color:var(--ink)}
   .mh-meta{display:flex;justify-content:space-between;font-size:10.5px;color:var(--ink-soft);padding:0 2px 5px;letter-spacing:.02em}
   .mh-rule{height:6px;border-top:2.5px solid var(--ink);border-bottom:1px solid var(--ink);opacity:.8}
@@ -161,7 +162,7 @@
   .mh-side:last-child{border-left:1px solid var(--line);padding-left:6px}
   .mh-side b{color:var(--acc);font-weight:700}
   .mh-center{padding:0 8px}
-  .store-name{font-size:calc(clamp(22px,2.8vw,34px) * var(--ts));line-height:1.15;color:var(--ink);word-break:keep-all}
+  .store-name{font-size:calc(32px * var(--ts));line-height:1.15;color:var(--ink);word-break:keep-all}
   .store-sub{font-size:30px;color:var(--acc);line-height:1;margin-top:2px}
 
   /* Your Place 티켓 */
@@ -234,14 +235,6 @@
   .stk:active{cursor:grabbing}
   .stk img{width:100%;display:block;-webkit-user-drag:none;pointer-events:none}
 
-  @container (max-width:640px){
-    .cover,.inside{grid-template-columns:1fr}
-    .cover .panel + .panel{border-left:none;border-top:1px solid var(--grid)}
-    .main-list{grid-template-columns:1fr}
-    .main-list .item:nth-last-child(2){border-bottom:1px dashed var(--line)}
-    .main-list .item:last-child{border-bottom:none}
-    .p-special{min-height:0}
-  }
   @media (max-width:980px){ .layout{grid-template-columns:1fr} }
 </style>
 </head>
@@ -701,6 +694,18 @@ function blurred(img, b, ratio){
   const [c2,x2]=cvs(W,H); x2.imageSmoothingQuality='high'; x2.drawImage(c1,0,0,W,H);
   return c2.toDataURL('image/jpeg',.9);
 }
+/* 메뉴판은 PC 크기(860px)로 그리고, 화면이 좁으면 통째로 줄여서 보여줌 */
+const DESIGN_W = 860;
+function fitSheet(){
+  const wrap = document.querySelector('.sheet-wrap'), sh = $('sheet');
+  if(sh.dataset.capturing) return;
+  const k = Math.min(1, wrap.clientWidth / DESIGN_W);
+  sh.style.transform = k < 1 ? `scale(${k})` : '';
+  wrap.style.height = (sh.offsetHeight * k) + 'px';
+}
+new ResizeObserver(fitSheet).observe(document.querySelector('.sheet-wrap'));
+new ResizeObserver(fitSheet).observe($('sheet'));
+window.addEventListener('resize', fitSheet);
 let rsT; window.addEventListener('resize',()=>{ clearTimeout(rsT); rsT=setTimeout(()=>{ if(['halftone','photo'].includes(S.bg)) specialBg(); },200); });
 $('bgMode').onchange = e=>{ S.bg=e.target.value; specialBg(); if(S.bg==='photo' && !PHOTO.special.img) toast('3번에서 스페셜 메뉴 사진을 넣어 주세요'); };
 $('bgBright').oninput = e=>{ S.bright=+e.target.value; specialBg(); };
@@ -850,7 +855,10 @@ $('saveBtn').onclick = async ()=>{
     let scale = Math.min(2, window.devicePixelRatio > 1 ? 2 : 1.5);
     const LIMIT = IS_MOBILE ? 12000000 : 30000000;
     while(w*h*scale*scale > LIMIT && scale > 1) scale -= .25;
-    const c = await html2canvas(el,{scale, backgroundColor:P.cream, useCORS:true, logging:false});
+    el.dataset.capturing = '1'; const prevT = el.style.transform; el.style.transform = 'none';
+    let c;
+    try{ c = await html2canvas(el,{scale, backgroundColor:P.cream, useCORS:true, logging:false, windowWidth:Math.max(window.innerWidth, 1280)}); }
+    finally{ delete el.dataset.capturing; el.style.transform = prevT; fitSheet(); }
     const blob = await new Promise((res,rej)=> c.toBlob(b=> b ? res(b) : rej(new Error('blob')), 'image/png'));
     savedFile = new File([blob], 'npcs-love-menu.png', {type:'image/png'});
     if(savedURL) URL.revokeObjectURL(savedURL);
