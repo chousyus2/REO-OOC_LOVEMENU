@@ -83,7 +83,18 @@
   select{width:100%;font-family:'Gowun Dodum',sans-serif;font-size:13px;color:var(--ink);background:#f7f0e6;border:1.5px solid var(--blush);border-radius:10px;padding:8px 10px;margin-bottom:8px}
   .sel-label{font-size:11.5px;color:var(--ink-soft);margin-bottom:3px;display:block}
   #bgOpts,#fxOpts{display:none} #bgOpts.on{display:block} #fxOpts.on{display:flex}
-  .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fffaf3;padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:99}
+  .save-sheet{position:fixed;inset:0;z-index:98;background:rgba(20,16,17,.55);display:none;align-items:flex-end;justify-content:center;padding:16px}
+  .save-sheet.open{display:flex}
+  .save-card{background:#fffaf3;border-radius:18px;width:100%;max-width:460px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;padding:16px;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.25);color:var(--ink)}
+  .save-head{display:flex;align-items:center;justify-content:space-between}
+  .save-head b{font-family:'Bagel Fat One',sans-serif;font-weight:400;font-size:17px;color:var(--deep)}
+  .save-x{border:none;background:var(--blush);color:var(--deep);width:30px;height:30px;border-radius:50%;font-size:14px;cursor:pointer}
+  .save-tip{font-size:12.5px;line-height:1.6;color:var(--ink-soft)}
+  .save-tip b{color:var(--ink)}
+  .save-view{flex:1;min-height:0;overflow:auto;border-radius:10px;background:var(--cream);border:1.5px solid var(--blush);-webkit-overflow-scrolling:touch}
+  .save-view img{width:100%;display:block;-webkit-touch-callout:default;user-select:auto}
+  .save-btns{justify-content:center}
+  .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fffaf3;padding:10px 20px;border-radius:999px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:100}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
   /* ───────── 메뉴판 ───────── */
@@ -398,6 +409,17 @@
         <div class="stickers" id="stickers"></div>
       </article>
     </main>
+  </div>
+</div>
+<div class="save-sheet" id="saveSheet">
+  <div class="save-card">
+    <div class="save-head"><b>메뉴판 저장하기</b><button class="save-x" id="saveClose" aria-label="닫기">✕</button></div>
+    <p class="save-tip" id="saveTip"></p>
+    <div class="save-view"><img id="saveImg" alt="완성된 메뉴판 이미지"></div>
+    <div class="btns save-btns">
+      <button class="btn" id="shareBtn">사진 저장 · 공유하기</button>
+      <button class="btn ghost" id="dlBtn">파일로 다운로드</button>
+    </div>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -811,14 +833,55 @@ $('applyBtn').onclick = ()=>{
   if(window.innerWidth <= 980) $('sheet').scrollIntoView({behavior:'smooth'});
 };
 $('sampleBtn').onclick = ()=>{ $('pasteBox').value=''; render(parse(SAMPLE)); toast('예시 메뉴판으로 돌아왔어요'); };
+/* 이미지 저장: PC는 바로 다운로드, 휴대폰은 미리보기 창(길게 눌러 저장 / 공유하기 / 다운로드) */
+const UA = navigator.userAgent;
+const IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(UA) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(UA));
+const IN_APP = /KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|Line\/|NAVER|DaumApps|everytimeApp|Twitter|Threads|; wv\)/i.test(UA);
+let saving = false, savedFile = null, savedURL = null;
 $('saveBtn').onclick = async ()=>{
-  if(!window.html2canvas){ toast('저장 도구를 불러오지 못했어요'); return; }
-  toast('이미지를 만드는 중…');
-  await Promise.all(Object.values(FONT_STATE).map(f=>document.fonts.load(`${WEIGHT[f]||400} 20px "${f}"`,'가나다ABC').catch(()=>{})));
-  await document.fonts.ready;
-  const c = await html2canvas($('sheet'),{scale:2,backgroundColor:P.cream,useCORS:true});
-  const a = document.createElement('a'); a.download='npcs-love-menu.png'; a.href=c.toDataURL('image/png'); a.click();
+  if(saving) return;
+  if(!window.html2canvas){ toast('저장 도구를 불러오지 못했어요. 새로고침 후 다시 눌러 주세요'); return; }
+  saving = true; const btn = $('saveBtn'), label = btn.textContent; btn.textContent = '이미지 만드는 중…'; btn.disabled = true;
+  try{
+    await Promise.all(Object.values(FONT_STATE).map(f=>document.fonts.load(`${WEIGHT[f]||400} 20px "${f}"`,'가나다ABC').catch(()=>{})));
+    await document.fonts.ready;
+    const el = $('sheet'), w = el.offsetWidth, h = el.offsetHeight;
+    /* 휴대폰 캔버스 크기 제한(약 1,600만 화소)을 넘지 않게 배율 조절 */
+    let scale = Math.min(2, window.devicePixelRatio > 1 ? 2 : 1.5);
+    const LIMIT = IS_MOBILE ? 12000000 : 30000000;
+    while(w*h*scale*scale > LIMIT && scale > 1) scale -= .25;
+    const c = await html2canvas(el,{scale, backgroundColor:P.cream, useCORS:true, logging:false});
+    const blob = await new Promise((res,rej)=> c.toBlob(b=> b ? res(b) : rej(new Error('blob')), 'image/png'));
+    savedFile = new File([blob], 'npcs-love-menu.png', {type:'image/png'});
+    if(savedURL) URL.revokeObjectURL(savedURL);
+    savedURL = URL.createObjectURL(blob);
+    if(IS_MOBILE){ openSaveSheet(c.toDataURL('image/png')); }
+    else { downloadBlob(); toast('이미지를 저장했어요'); }
+  }catch(err){
+    console.error(err); toast('이미지를 만들지 못했어요. 사진 크기를 줄이거나 다시 시도해 주세요');
+  }finally{ saving = false; btn.textContent = label; btn.disabled = false; }
 };
+function downloadBlob(){
+  const a = document.createElement('a'); a.download = 'npcs-love-menu.png'; a.href = savedURL;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+function openSaveSheet(dataURL){
+  $('saveImg').src = dataURL;
+  const canShare = !!(navigator.canShare && savedFile && navigator.canShare({files:[savedFile]}));
+  $('shareBtn').style.display = canShare && !IN_APP ? '' : 'none';
+  $('saveTip').innerHTML = IN_APP
+    ? '앱 안의 브라우저(카카오톡·인스타그램 등)에서는 저장이 막힐 수 있어요.<br><b>이미지를 길게 눌러 저장</b>해 보고, 안 되면 오른쪽 위 메뉴에서 <b>다른 브라우저로 열기</b>를 눌러 주세요.'
+    : '<b>이미지를 길게 눌러</b> ‘사진에 저장’ 또는 ‘이미지 다운로드’를 눌러 주세요.';
+  $('saveSheet').classList.add('open'); document.body.style.overflow = 'hidden';
+}
+function closeSaveSheet(){ $('saveSheet').classList.remove('open'); document.body.style.overflow = ''; }
+$('saveClose').onclick = closeSaveSheet;
+$('saveSheet').onclick = e=>{ if(e.target === $('saveSheet')) closeSaveSheet(); };
+$('shareBtn').onclick = async ()=>{
+  try{ await navigator.share({files:[savedFile], title:"NPC'S LOVE MENU"}); }
+  catch(e){ if(e.name !== 'AbortError') toast('공유 창을 열지 못했어요. 이미지를 길게 눌러 저장해 주세요'); }
+};
+$('dlBtn').onclick = ()=>{ downloadBlob(); };
 
 /* ═════════ 시작 ═════════ */
 buildPhotoCtl();
