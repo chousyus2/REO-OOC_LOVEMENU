@@ -121,7 +121,7 @@
   .p-special .photo{margin:18px 0 14px;aspect-ratio:4/3;border-radius:14px;border:4px solid var(--cream)}
   .special-name{font-size:calc(22px * var(--ts));line-height:1.3}
   .special-desc{font-size:13px;line-height:1.65;margin:6px 0 10px;opacity:.92}
-  .special-price{align-self:flex-start;font-family:var(--f-mono);font-weight:700;font-size:13px;background:var(--cream);color:var(--acc);padding:3px 12px;border-radius:999px}
+  .special-price{align-self:flex-start;font-family:var(--f-body),'Gowun Dodum',sans-serif;font-weight:700;font-size:13px;background:var(--cream);color:var(--acc);padding:3px 12px;border-radius:999px}
   .mini-list{margin-top:auto;padding-top:22px}
   .mini-list .in{border-top:1px dashed currentColor;padding-top:12px}
   .mini-list h4{font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;margin-bottom:8px;opacity:.85;font-weight:400}
@@ -129,7 +129,7 @@
   .mini-item:last-child{margin-bottom:0}
   .mini-item .nm{flex:none;max-width:68%}
   .mini-item .dots{flex:1;border-bottom:1.5px dotted currentColor;opacity:.55;transform:translateY(-3px)}
-  .mini-item .pr{font-family:var(--f-mono);font-size:11px;flex:none;white-space:nowrap}
+  .mini-item .pr{font-family:var(--f-body),'Gowun Dodum',sans-serif;font-size:11px;flex:none;white-space:nowrap}
 
   /* 2. 가운데 */
   .p-center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
@@ -188,7 +188,8 @@
   .item-top::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none;transform:translateY(-2px)}
   .item .nm{font-size:calc(15px * var(--ts));color:var(--ink);flex:0 1 auto;line-height:1.3;word-break:keep-all}
   .item .dots{flex:1;border-bottom:1.5px dotted var(--line);transform:translateY(-4px);min-width:8px}
-  .item .pr{font-family:var(--f-mono);font-weight:700;font-size:12px;color:var(--acc);flex:none;white-space:nowrap}
+  .item .pr{font-family:var(--f-body),'Gowun Dodum',sans-serif;font-weight:700;font-size:12px;color:var(--acc);flex:none;white-space:nowrap}
+  .num{font-family:var(--f-mono)}
   .item .ds{font-size:12.5px;color:var(--ink-soft);line-height:1.6;margin:4px 0 0 13px}
 
   .topping{margin-top:12px;padding-top:14px;border-top:2px dashed var(--line)}
@@ -198,7 +199,7 @@
   .top-cell i{width:15px;height:15px;border-radius:50%;background:var(--blush);border:2px solid var(--main);flex:none}
   .top-cell .dots{flex:1;border-bottom:1.5px dotted var(--line);min-width:10px;transform:translateY(3px)}
   .top-cell .nm{font-size:13px;line-height:1.35}
-  .top-cell .pr{font-family:var(--f-mono);font-size:11px;color:var(--acc);font-weight:700;white-space:nowrap;flex:none}
+  .top-cell .pr{font-family:var(--f-body),'Gowun Dodum',sans-serif;font-size:11px;color:var(--acc);font-weight:700;white-space:nowrap;flex:none}
 
   .p-sweet{padding-top:34px}
   .sweet-box{border:2px solid var(--main);border-radius:6px;padding:26px 16px 16px;position:relative;background:var(--paper);outline:1.5px dashed var(--main);outline-offset:-8px}
@@ -409,11 +410,13 @@ const OOC_TEXT = `*[OOC: 진행 중인 RP 중단. 지금까지의 서사 및 관
 4. 메뉴 설명: 1~2문장. 실제로 있었던 일이나 두 사람의 관계성을 음식에 빗대어 쓴다.
 5. 가격: 두 사람에게 의미 있는 숫자나 관계성 단위로 쓴다. (예: ₩1,004 / 눈맞춤 3회 / 평생 외상)
 6. 페어명: 두 사람을 부르는 짧은 페어 이름. 영문 권장. (예: RE❣ROSE)
-7. 출력: 아래 출력 양식의 [대괄호 항목명]과 구분선( | )을 그대로 지킨다. 양식 외의 말, 해설, 코드블록 없이 메뉴판만 출력한다.
+7. 테마 컬러: 두 사람의 페어 분위기에 어울리는 메뉴판 메인 컬러 1개를 HEX 코드(#000000 형식)로 쓴다.
+8. 출력: 아래 출력 양식의 [대괄호 항목명]과 구분선( | )을 그대로 지킨다. 양식 외의 말, 해설, 코드블록 없이 메뉴판만 출력한다.
 
 # 출력 양식
 [가게 이름] 
 [페어명] 
+[테마 컬러] #
 [NPC] 
 [PC] 
 [오늘의 스페셜] 메뉴 | 설명 | 가격
@@ -434,6 +437,7 @@ const OOC_TEXT = `*[OOC: 진행 중인 RP 중단. 지금까지의 서사 및 관
 
 const SAMPLE = `[가게 이름] 퇴근 후 두 사람 식당
 [페어명] RE❣ROSE
+[테마 컬러] #DA4848
 [NPC] 레오 바렌티
 [PC] 플로렌스 로세티
 [오늘의 스페셜] RE❣ROSE | 계절이 지나 다시 피어나는 장미처럼 사랑이 다시 피어나기를 바라며 만든 요리. | #9,270
@@ -459,6 +463,7 @@ const SAMPLE = `[가게 이름] 퇴근 후 두 사람 식당
 
 /* ═════════ 유틸 ═════════ */
 const $ = id => document.getElementById(id);
+const fmtPrice = s => esc(s).replace(/([₩#$+\-]*\d[\d,.]*%?)/g,'<span class="num">$1</span>');
 const esc = s => (s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hex2rgb = h => { h=h.replace('#',''); if(h.length===3) h=h.split('').map(c=>c+c).join(''); const n=parseInt(h,16); return [n>>16&255,n>>8&255,n&255]; };
 const rgb2hex = a => '#'+a.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
@@ -473,11 +478,11 @@ function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('sho
 /* ═════════ 파서 ═════════ */
 let DATA = null;
 function parse(text){
-  const d = {store:'',pair:'',chef:'',guest:'',special:null,main:[],dessert:[],drinks:[],topping:[],note:'',sign:''};
+  const d = {store:'',pair:'',chef:'',guest:'',special:null,main:[],dessert:[],drinks:[],topping:[],note:'',sign:'',color:''};
   const keyMap = {'가게 이름':'store','가게이름':'store','페어명':'pair','페어 이름':'pair','페어':'pair',
     'NPC':'chef','NPC 이름':'chef','셰프':'chef','PC':'guest','PC 이름':'guest','단골':'guest',
     '오늘의 스페셜':'special','스페셜':'special','메인 메뉴':'main','메인메뉴':'main','디저트':'dessert','음료':'drinks','토핑':'topping',
-    '셰프의 한마디':'note','셰프의 한 마디':'note','서명':'sign','셰프의 서명':'sign'};
+    '셰프의 한마디':'note','셰프의 한 마디':'note','서명':'sign','셰프의 서명':'sign','테마 컬러':'color','메인 컬러':'color','테마컬러':'color','컬러':'color'};
   let cur = null;
   for(const raw of text.replace(/\r/g,'').split('\n')){
     const line = raw.trim().replace(/^#+\s*/,'').replace(/\*\*/g,'').trim();
@@ -501,6 +506,7 @@ function splitItem(s){
 function addVal(d,k,v){
   if(['main','dessert','drinks','topping'].includes(k)) d[k].push(splitItem(v));
   else if(k==='special'){ if(!d.special) d.special = splitItem(v); }
+  else if(k==='color'){ const m = v.match(/#?\b([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/); if(m && !d.color) d.color = '#'+m[1].toUpperCase(); }
   else d[k] = d[k] ? d[k]+' '+v : v;
 }
 
@@ -514,9 +520,9 @@ function render(d){
   $('npc').textContent = d.chef || 'NPC';
   $('pc').textContent = d.guest || 'PC';
   const sp = d.special || {name:'',desc:'',price:''};
-  $('spName').textContent = sp.name; $('spDesc').textContent = sp.desc; $('spPrice').textContent = sp.price;
+  $('spName').textContent = sp.name; $('spDesc').textContent = sp.desc; $('spPrice').innerHTML = fmtPrice(sp.price);
   $('spPrice').style.display = sp.price ? '' : 'none';
-  const pr = it => it.price ? `<span class="dots"></span><span class="pr">${esc(it.price)}</span>` : '';
+  const pr = it => it.price ? `<span class="dots"></span><span class="pr">${fmtPrice(it.price)}</span>` : '';
   const full = it => `<div class="item"><div class="item-top"><span class="nm t-title">${esc(it.name)}</span>${pr(it)}</div>${it.desc?`<p class="ds">${esc(it.desc)}</p>`:''}</div>`;
   const show = (el, on) => { el.style.display = on ? '' : 'none'; };
   show(document.querySelector('.p-main > .tab'), d.main.length); show($('mainList'), d.main.length);
@@ -532,6 +538,7 @@ function render(d){
   const tape = `<img class="tape" alt="" src="${ART.tape()}">`;
   $('note').innerHTML = d.note ? `${tape}<span class="lbl t-deco">chef's note</span>${esc(d.note)}${d.sign?`<span class="sign">${esc(d.sign)}</span>`:''}` : '';
   $('note').style.display = d.note ? '' : 'none';
+  if(d.color && typeof S!=='undefined'){ S.main = d.color; applyColors(); window.markMain && window.markMain(); }
   drawBarcode();
   if(typeof S!=='undefined' && ['halftone','photo'].includes(S.bg)) specialBg();
 }
@@ -569,6 +576,7 @@ function buildMainSwatches(){
   box.innerHTML = MAIN_PRESETS.map(([c,n])=>`<button class="sw" style="background:${c}" data-c="${c}" title="${n}"></button>`).join('')
     + `<label class="picker" id="mainPicker" title="직접 고르기"><input type="color" value="${S.main}"></label>`;
   const mark = () => { let hit=false; box.querySelectorAll('.sw').forEach(s=>{ const on=s.dataset.c===S.main; s.classList.toggle('active',on); hit=hit||on; }); $('mainPicker').classList.toggle('active',!hit); };
+  window.markMain = () => { mark(); box.querySelector('input').value = S.main.toLowerCase(); };
   box.querySelectorAll('.sw').forEach(s=> s.onclick = ()=>{ S.main=s.dataset.c; applyColors(); mark(); });
   box.querySelector('input').oninput = e=>{ S.main=e.target.value; applyColors(); mark(); };
   mark();
