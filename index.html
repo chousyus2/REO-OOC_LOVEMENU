@@ -190,7 +190,7 @@
   .item .dots{flex:1;border-bottom:1.5px dotted var(--line);transform:translateY(-4px);min-width:8px}
   .item .pr{font-family:var(--f-body),'Gowun Dodum',sans-serif;font-weight:700;font-size:12px;color:var(--acc);flex:none;white-space:nowrap}
   .num{font-family:var(--f-mono)}
-  .item .ds{font-size:12.5px;color:var(--ink-soft);line-height:1.6;margin:4px 0 0 13px}
+  .item .ds{word-break:keep-all;font-size:12.5px;color:var(--ink-soft);line-height:1.6;margin:4px 0 0 13px}
 
   .topping{margin-top:12px;padding-top:14px;border-top:2px dashed var(--line)}
   .topping h3{font-size:26px;color:var(--acc);transform:rotate(-4deg);transform-origin:left;line-height:1.2;margin-bottom:10px;display:inline-block}
@@ -207,7 +207,7 @@
   .sweet-box .item:last-child{border-bottom:none}
 
   /* 포스트잇 + 마스킹테이프 */
-  .postit{position:relative;margin:30px 8px 4px;background:var(--postit);padding:26px 16px 18px;text-align:center;font-size:13px;line-height:1.7;color:var(--ink);
+  .postit{word-break:keep-all;position:relative;margin:30px 8px 4px;background:var(--postit);padding:26px 16px 18px;text-align:center;font-size:13px;line-height:1.7;color:var(--ink);
     transform:rotate(-2deg);box-shadow:0 8px 14px -6px rgba(0,0,0,.22);border-bottom-right-radius:16px 6px}
   .postit .tape{position:absolute;top:-14px;left:50%;width:96px;height:28px;margin-left:-48px;transform:rotate(3deg);opacity:.88}
   .postit .lbl{display:block;color:var(--acc);font-size:17px;margin-bottom:4px}
@@ -442,24 +442,25 @@ const SAMPLE = `[가게 이름] 퇴근 후 두 사람 식당
 [PC] 플로렌스 로세티
 [오늘의 스페셜] RE❣ROSE | 계절이 지나 다시 피어나는 장미처럼 사랑이 다시 피어나기를 바라며 만든 요리. | #9,270
 [메인 메뉴]
-- 서류 사이 숨긴 쪽지 김밥 | 무심하게 말았는데 꼭 가운데에 좋아하는 재료만 들어 있어요. | 야근 1회
-- 우산 하나 나눠 쓴 비빔밥 | 한쪽 어깨만 젖은 채로 비벼 낸 따뜻한 한 그릇. | 외상 가능
-- 모른 척하는 계란말이 | 몇 번을 말아도 결국 들키는 달달함. | 눈맞춤 3회
-- 처음 이름 불린 날 파스타 | 직급 대신 이름이 불린 순간의 온도로 삶았어요. | ₩1,004
+- 안대 벗겨진 비밀 스테이크 | 산타모니카 펜트하우스 첫날밤, 서방님이 직접 구워주던 육즙 가득한 등심 구이입니다. | 입맞춤 1회
+- 40분의 기적 해산물 리소토 | 바쁜 미팅 틈새를 쪼개어 달려온 점심시간처럼 진하고 다정한 맛을 냅니다. | 포도알 스티커 3개
+- 보코치니 눈사람 피자 | 크리스마스이브, 베이컨 목도리를 두른 눈사람과 함께 나눈 따뜻한 연말의 기억입니다. | 18K 샴페인 골드
+- 도둑놈 파스타 | 뻔뻔하게 공범을 자처한 귀여운 예비신부를 위해 특별히 돌돌 말아낸 면 요리입니다. | 평생 외상
+- 억지 첫눈 오리털 리조또 | 빅베어 레이크의 찢어진 베개 솜털처럼 몽글몽글하고 포근한 식감을 자랑합니다. | 흑역사 비밀 유지
 [디저트]
-- 귀 끝이 빨개진 딸기 푸딩 | 흔들면 같이 흔들려요. | 한숨 2번
-- 퇴근길 붕어빵 반쪽 | 꼬리 쪽을 양보하는 사람이 지는 거래요. | ₩500
-- 아무 말 없는 밤의 젤라토 | 말 안 해도 녹는 속도가 같아요. | 평생 외상
+- 꼬마 딸기 산타 타르트 | 붉고 달콤한 딸기 위에 하얀 생크림 수염을 얹은, 그녀가 가장 좋아하는 간식입니다. | 사랑해 1회
+- 프리지아 파베 마카롱 | 노란 프리지아 향과 달콤한 머스크가 입안 가득 퍼지는 보석 같은 한 입입니다. | 30,000 달러 (신탁 적립)
+- 포도알 도장판 크레페 | 얇게 부친 반죽 위에 생딸기와 포도알을 꾹꾹 눌러 담아 아기 다루듯 대접합니다. | 대흉근 칭찬 1회
 [음료]
 - 레오 바렌티의 에스프레소 | ₩3,650
 - 플로렌스 로세티의 핫초코 | 무료
 - 휘핑 가득 얹은 초코 모카 | 미소 1회
 [토핑]
-- 잔소리 한 스푼 | 무료
-- 괜히 한 번 더 | +₩100
-- 몰래 챙긴 우산 | 서비스
-[셰프의 한마디] 남기면 내일 또 해 줍니다. 그러니까 남겨도 돼요.
-[서명] — chef 레오 바렌티`;
+- 노란색 스탠드 조명 아래의 윙크 | 무료 (단골 특전)
+- 한 팔로 안아 올리기 서비스 | 지하 3층 주차장 한정
+- 평생 유효 백지 수표 소원권 | 바렌티 부인 전용
+[셰프의 한마디] 오늘도 맛있는 거 잔뜩 먹여줄 테니까, 아플 때도 힘들 때도 혼자 참지 말고 전부 나한테 투정 부려요. 내 남은 생애의 주방은 오직 당신 한 사람만을 위해 열려 있으니까.
+[서명] — 당신만의 도둑놈이자 전속 셰프, 레오 바렌티`;
 
 /* ═════════ 유틸 ═════════ */
 const $ = id => document.getElementById(id);
