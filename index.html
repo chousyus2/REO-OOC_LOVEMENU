@@ -110,7 +110,12 @@
   .t-deco{font-family:'Shrikhand',cursive;font-weight:400}
   .spread{display:grid}
   .cover{grid-template-columns:1fr 1.3fr}
-  .panel{padding:26px 22px;position:relative}
+  .panel{padding:26px 22px;position:relative;min-width:0}
+  /* OOC로 바뀌는 글자: 길어지면 잘리지 않고 줄바꿈 (한글은 단어 단위, 띄어쓰기 없는 긴 글은 필요할 때만 끊음) */
+  .sheet .item, .sheet .mini-item, .sheet .top-cell, .main-list > *, .yp-main, .yp-inner{min-width:0}
+  #store, #pair, #npc, #pc, #pillPair, #spName, #spDesc, #spPrice, .sheet .nm, .sheet .pr, .sheet .ds, .postit{overflow-wrap:anywhere;word-break:keep-all}
+  .pill{max-width:100%;text-align:center}
+  .special-price{max-width:100%}
   .cover .panel + .panel{border-left:1px solid var(--grid)}
   .edge{height:20px;background-color:var(--cream);background-image:var(--checker);background-size:20px 20px}
 
@@ -142,9 +147,9 @@
   .mini-list h4{font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;margin-bottom:8px;opacity:.85;font-weight:400}
   .mini-item{display:flex;align-items:baseline;gap:6px;font-size:13px;margin-bottom:7px}
   .mini-item:last-child{margin-bottom:0}
-  .mini-item .nm{flex:none;max-width:68%}
+  .mini-item .nm{flex:0 1 auto;min-width:0}
   .mini-item .dots{flex:1;border-bottom:1.5px dotted currentColor;opacity:.55;transform:translateY(-3px)}
-  .mini-item .pr{font-family:var(--f-body),'Gowun Dodum',sans-serif;font-size:11px;flex:none;white-space:nowrap}
+  .mini-item .pr{font-family:var(--f-body),'Gowun Dodum',sans-serif;font-size:11px;flex:0 0 auto;max-width:46%;text-align:right}
 
   /* 2. 가운데 */
   .p-center{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
@@ -161,7 +166,7 @@
   .mh-side:first-child{border-right:1px solid var(--line);padding-right:6px}
   .mh-side:last-child{border-left:1px solid var(--line);padding-left:6px}
   .mh-side b{color:var(--acc);font-weight:700}
-  .mh-center{padding:0 8px}
+  .mh-center{padding:0 8px;min-width:0}
   .store-name{font-size:calc(32px * var(--ts));line-height:1.15;color:var(--ink);word-break:keep-all}
   .store-sub{font-size:30px;color:var(--acc);line-height:1;margin-top:2px}
 
@@ -175,7 +180,7 @@
   .yp-inner::after{content:"";position:absolute;inset:5px;border:1.5px solid var(--line);border-radius:4px;pointer-events:none}
   .yp-star{position:absolute;color:var(--acc);font-size:12px;line-height:1;z-index:2}
               .yp-inner{display:flex;align-items:center;justify-content:center}
-  .yp-box{position:relative;z-index:1;background:var(--paper);border:1.5px solid var(--acc);padding:10px 16px 9px;text-align:center;min-width:62%;max-width:100%}
+  .yp-box{position:relative;z-index:1;min-width:0;background:var(--paper);border:1.5px solid var(--acc);padding:10px 16px 9px;text-align:center;min-width:62%;max-width:100%}
   .yp-box::before{content:"";position:absolute;inset:3px;border:1px solid var(--line);pointer-events:none}
   .yp-pair{font-size:24px;line-height:1.15;color:var(--acc);word-break:keep-all}
   .yp-names{margin-top:5px;display:flex;align-items:center;justify-content:center;gap:5px;flex-wrap:wrap;font-size:11px;color:var(--ink-name)}
@@ -201,20 +206,20 @@
   .item{padding:11px 0;border-bottom:1px dashed var(--line)}
   .item-top{display:flex;align-items:baseline;gap:6px}
   .item-top::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none;transform:translateY(-2px)}
-  .item .nm{font-size:calc(15px * var(--ts));color:var(--ink);flex:0 1 auto;line-height:1.3;word-break:keep-all}
+  .item .nm{font-size:calc(15px * var(--ts));color:var(--ink);flex:0 1 auto;min-width:0;line-height:1.3;word-break:keep-all}
   .item .dots{flex:1;border-bottom:1.5px dotted var(--line);transform:translateY(-4px);min-width:8px}
-  .item .pr{font-family:var(--f-body),'Gowun Dodum',sans-serif;font-weight:700;font-size:12px;color:var(--acc);flex:none;white-space:nowrap}
+  .item .pr{font-family:var(--f-body),'Gowun Dodum',sans-serif;font-weight:700;font-size:12px;color:var(--acc);flex:0 0 auto;max-width:46%;text-align:right}
   .num{font-family:var(--f-mono)}
   .item .ds{word-break:keep-all;font-size:12.5px;color:var(--ink-soft);line-height:1.6;margin:4px 0 0 13px}
 
   .topping{margin-top:12px;padding-top:14px;border-top:2px dashed var(--line)}
   .topping h3{font-size:26px;color:var(--acc);transform:rotate(-4deg);transform-origin:left;line-height:1.2;margin-bottom:10px;display:inline-block}
   .top-row{display:flex;flex-direction:column;gap:7px}
-  .top-cell{background:var(--paper);border:1.5px solid var(--main);border-radius:999px;padding:7px 16px 7px 9px;display:flex;align-items:center;gap:9px}
+  .top-cell{background:var(--paper);border:1.5px solid var(--main);border-radius:20px;padding:7px 16px 7px 9px;display:flex;align-items:center;gap:9px}
   .top-cell i{width:15px;height:15px;border-radius:50%;background:var(--blush);border:2px solid var(--main);flex:none}
   .top-cell .dots{flex:1;border-bottom:1.5px dotted var(--line);min-width:10px;transform:translateY(3px)}
-  .top-cell .nm{font-size:13px;line-height:1.35}
-  .top-cell .pr{font-family:var(--f-body),'Gowun Dodum',sans-serif;font-size:11px;color:var(--acc);font-weight:700;white-space:nowrap;flex:none}
+  .top-cell .nm{font-size:13px;line-height:1.35;flex:0 1 auto;min-width:0}
+  .top-cell .pr{font-family:var(--f-body),'Gowun Dodum',sans-serif;font-size:11px;color:var(--acc);font-weight:700;flex:0 0 auto;max-width:46%;text-align:right}
 
   .p-sweet{padding-top:34px}
   .sweet-box{border:2px solid var(--main);border-radius:6px;padding:26px 16px 16px;position:relative;background:var(--paper);outline:1.5px dashed var(--main);outline-offset:-8px}
